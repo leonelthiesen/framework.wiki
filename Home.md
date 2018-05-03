@@ -12,11 +12,11 @@ Usaremos o [Loopback](http://loopback.io/doc/en/lb3/) (versão 3) para tratar a 
 
 Como pode ser visto na sua documentação, ele possibilita o uso de vários bancos de dados como PostgreeSQL, MongoDB, Oracle, MySQL, SQL Server, entre outros.
 
-Também é possível utilizar mais de 1 banco no mesmo projeto, possibilitando relacionamento entre entidades de bancos diferentes.
+É possível utilizar mais de 1 banco no mesmo projeto, possibilitando relacionamento entre entidades de bancos diferentes.
 
 O motivo de usarmos o Loopback é a necessidade do framework de ser multibanco.
 
-A comunicação das outras camadas com o cliente do banco será através de uma API REST disponibilizada pelo Loopback.
+A comunicação do back-end com o cliente do banco será através de APIs REST disponibilizadas pelo Loopback.
 
 ### SGBD padrão
 O SGBD padrão para novos projetos com base neste framework será o PostgreeSQL.
@@ -31,11 +31,21 @@ Back-end
 Será desenvolvido com [Typescript](https://www.typescriptlang.org/) e [Node.js](https://nodejs.org).
 
 ### Produtividade
+Utilizar o gerador do próprio framework para criar os arquivos referentes ao CRUD de um entidade.
 
+### Padronização
+Utilizar o TSLINT no projeto. Se disponível utilizar um plugin para validar o código usando TSLINT em momento de edição.
+Para o VSCode existe o plugin chamado eg2.tslint.
 
 Front-end
 ---------------------------------
 Será desenvolvido com [Typescript](https://www.typescriptlang.org/) e [Angular](https://angular.io/).
+Para componentes visuais será utilizado o [PrimeNg](https://www.primefaces.org/primeng) com o tema [Paradise](https://www.primefaces.org/paradise-ng).
 
 ### Produtividade
 Utilizar o Angular-CLI para criar o projeto, componentes, serviços, entre outros.
+
+### Padronização
+Utilizar o TSLINT no projeto. Se disponível utilizar um plugin para validar o código usando TSLINT em momento de edição.
+Para o VSCode existe o plugin chamado [eg2.tslint](https://marketplace.visualstudio.com/items?itemName=eg2.tslint).
+Seguir o [style guide do Angular](https://angular.io/guide/styleguide).

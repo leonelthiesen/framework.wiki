@@ -10,7 +10,7 @@ O nome desses subprojetos terá o seguinte padrão:
 
 Cliente do banco
 ---------------------------------
-Usaremos o [Loopback](http://loopback.io/doc/en/lb3/) (versão 3) para tratar a comunicação com o(s) banco(s) de dado(s).
+Utiliza o [Loopback](http://loopback.io/doc/en/lb3/) (versão 3) para tratar a comunicação com o(s) banco(s) de dado(s).
 
 Como pode ser visto na sua documentação, ele possibilita o uso de vários bancos de dados como PostgreeSQL, MongoDB, Oracle, MySQL, SQL Server, entre outros.
 

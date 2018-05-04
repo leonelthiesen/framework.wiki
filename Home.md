@@ -1,8 +1,8 @@
 Bem vindo a documentação do framework web Micromed.
 
 Um projeto criado com base neste framework geralmente terá 3 subprojetos: cliente do banco, back-end e front-end. O nome desses subprojetos terá o seguinte padrão:
-*  projeto-dbclient para o cliente do banco; 
-*  projeto-backend para o back-end;
+*  projeto-dbclient para o cliente do banco. 
+*  projeto-backend para o back-end.
 *  projeto-frontend para o front-end.
 
 

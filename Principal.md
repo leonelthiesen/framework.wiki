@@ -10,7 +10,7 @@ O nome desses subprojetos terá o seguinte padrão:
 
 Cliente do banco
 ---------------------------------
-Utiliza o [Loopback](http://loopback.io/doc/en/lb3/) (versão 3) para tratar a comunicação com o(s) banco(s) de dado(s).
+Utiliza o [Loopback](http://loopback.io/doc/en/lb3/) (versão 3) para tratar a comunicação com o(s) SGBD(s).
 
 Como pode ser visto na sua documentação, ele possibilita o uso de vários bancos de dados como PostgreeSQL, MongoDB, Oracle, MySQL, SQL Server, entre outros.
 
@@ -27,6 +27,9 @@ Dependendo dos requisitos do projeto isto poderá ser alterado.
 
 ### Multi tenant
 Caso exista a necessidade de um projeto ser *multi tenant* todas as entidades do banco de dados devem ter obrigatoriamente a propriedade *conta*, representando um *tenant*.
+
+### Produtividade
+Utilizar as ferramentas do loopback para criar o projeto, os modelos, os relacionamentos entre os modelos e as fontes de dados: https://loopback.io/doc/en/lb3/Command-line-tools.html
 
 Back-end
 ---------------------------------

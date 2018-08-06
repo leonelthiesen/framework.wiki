@@ -6,17 +6,16 @@ O serviço expõe ponto de acesso da api do backend ```/relatorio```, e possui c
 
 O objeto de configuração define a forma como o relatório será apresentado. Possui duas propriedades principais: ```metaData``` e ```query```.
 - ```metaData``` : Define como os dados serão representados.
-- ```query``` : Define quais dados serão apresentados. O formato do objeto aceito é compatível com a API Node de Loopback.
+- ```query``` : Define quais dados serão apresentados. O formato do objeto aceito é compatível com o objeto [query](https://loopback.io/doc/en/lb3/Querying-data.html) da API Node do Loopback.
 
 ### metaData
+
 ```metaData``` precisa conter as seguintes propriedades:
-- ```header-information```: 
-- ```headers``` : define a coluna a ser apresentada em relatório. Cada _header_ de seguir o seguinte [formato](#header)
-- ```group-break-headers``` : define se as quebras devem-ser agrupadas em apenas uma linha.
-- ```breaks``` : define quais as quebras que devem ser realizadas
-
-
-O objeto ```JSON``` a seguir exemplifica a utilização da funcionalidade:
+- ```header-information``` (objeto): _objeto_ que define informações gerais do relatório e respeita o seguinte [formato](#header-information);
+- ```headers``` (array<header>): _array_ que define as colunas da tabela do relatório. Cada _header_ respeita o seguinte [formato](#header);
+- ```group-break-headers``` (boolean) : define se as quebras devem-ser agrupadas em apenas uma linha;
+- ```breaks``` (array<break>, opcional) : _array_ que define quais as quebras que devem ser realizadas. cada _break_ respeita o seguinte [formato](#break);
+- ```sorting``` : _array de strings_ que estipula a ordenação dos dados. Cada _string_ é constituida pelo campo a ser ordenado e o tipo de ordenação ```nome_campo ASC``` (ascendente)  ou ```nome_campo DESC``` (descendente).
 
 ```json
 {
@@ -26,27 +25,179 @@ O objeto ```JSON``` a seguir exemplifica a utilização da funcionalidade:
             "date": "10/2012",
             "filtros": [ "" ]
         },
-        "headers": [
-            {
-                "field": "dataHoraLembrete",
-                "type": "date",
-                "style": {
-                    "hAlignment": "left"
-                },
-                "description": "Data Lembrete",
-                "showAggregation": false,
-                "aggregationType": "last",
-                "formatOptions": {
-                    "type": "date",
-                    "format": "DD/MM/YYYY - HH:mm"
-                }
-            }, {...}]
+        "headers": [ "header", "header", "...r" ],
+        "group-break-headers": true,
+        "breaks": [ "break", "break", "..." ],
+        "sorting": [ "string", "string", "..." ],
+        "query": "query"
+}
+```
+#### header-information
 
+Contém informações gerais do relatório:
+- ```business-name``` (string, opcional): nome da empresa;
+- ```cnpj``` (string, opcional) : cnpj da empresa;
+- ```report-name``` (string) : Nome do relatório;
+- ```date``` (string) : Data de geração do relatório;
+- ```filters``` (array<string>): array contendo os filtros utilizados no relatório;
 
-
+```json
+{
+    "business-name" : "IPMMI-HOSPITAL E MATERNIDADE MARIETA KONDER BORNHAUSEN",
+    "cnpj": "60.194.990/0022-00",
+    "report-name": "Relatório Honorário Médico",
+    "date": "10-12-2012 15:00",
+    "extra": [ "Número de Requisição: 2867", "Quantidade de Items: 2" ]
+}
 ```
 #### header
 
+Contém propriedades que definem como a coluna de dado será apresentada na tabela do relatório:
+- ```field``` (string): nome do campo que conta no resultado da pesquisa realizada ([query](#query));
+- ```type``` (string): string descrevendo o tipo de campo: _string_, _number_ ou _boolean_;
+- ```style``` (objeto): contém objeto com formato ```{ "hAlignment": string }``` definindo o alinhamento do campo a esquerda ("left"), a direita ("right") ou centralizado ("center"); 
+- ```description``` (string): campo de descrição da coluna;
+- ```showAggregation``` (boolean): define se coluna mostrará valor agregado no rodapé geral de total.
+- ```aggregationType``` (string): define qual função de agregação deve ser utilizada: _sum_ (soma de todos campos), _last_ (conservar último campo), _count_ (contagem de campos);
+- ```formatOptions``` (objeto): objeto que define como os valores devem ser formatados. O objeto possui o seguinte [formato](#formatOptions); 
+- ```expression``` (objeto): define expressão a ser aplicada em campo. O objeto possui o seguinte [formato](#expression).
+
+#### break
+O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ deve conter as seguintes propriedades:
+- ```field``` (string): campo presente em consulta que deve ser utilizado para quebra;
+- ```descriptions``` (array<objeto>): contém campos que devem ser utilizados para descrição de quebra. Deve possuir o seguinte formato: ```{ "description": "Descrição para campo", "field": "nome de campo" }```;
+- ```order``` (string): define o tipo de ordenação "ASC" (ascendente) e "DESC" (descendennte);  
+- ```footerDescription``` (string): descrição para rodapé;
+- ```footerFields``` (array<objeto>, opcional) : define quais campos de rodapé devem ser mostrados em conjunto de suas funções de agregação (_sum_, _last_, _count_). O objeto deve respeitar o seguinte formato: ```{ "field": "campo", "aggregationType": "funcao de agregacao" }```. 
+
+```JSON
+{ 
+    "field": "numeroRequisicao",
+    "descriptions": [{ "description": "Requisicao", "field": "numeroRequisicao" }],
+    "order": "ASC",
+    "footerDescription": "Total por Requisicao",
+    "footerFields": [
+	{ "field" : "items.valorUnitario", "aggregationType": "sum" }
+    ]
+}
+```
+
+#### formatOptions
+
+```formatOptions``` define a forma como os dados devem ser formatados. Este objeto pode conter as propriedades opcionais ```sufix``` e ```prefix``` que definem um sufixo e prefixo a ser aplicado em conjunto do valor. Além disso o objeto pode conter a propriedade ```type``` que define outros atributos para especificação do tipo de formatação do campo. A seguir estão a definição dos objetos conforme ```type```:
+##### type: string
+```JSON
+{
+  "maxLength": "number",
+  "truncateMode": "1|undefined",
+  "showEllipsis": "bollean",
+  "trim": "boolean",
+  "charCase": "1:Uppercase|2:lowercase",
+  "firstCharCase": "boolean",
+  "wordFirstCharCase": "1:Uppercase|2:lowercase"
+}
+```
+
+##### type: number
+```JSON
+{
+  "thousandSeparator": "string",
+  "showThousandSeparator": "boolean",
+  "decimalSeparator": "string",
+  "decimals": "number",
+  "forceDecimals": "boolean",
+  "maxWidth": "number",
+  "scaleTextAsDecimalSeparator": "boolean",
+  "scales": [
+    {
+      "factor": "number",
+      "text": "string"
+    }
+  ]
+}
+```
+
+##### type: boolean
+
+```JSON
+{ 
+    "trueText": string = [tradução],
+    "falseText": string = [tradução] 
+}
+```
+
+##### type: date
+```JSON
+{
+    "format": "string"
+}
+```
+
+##### type: mapping
+
+```JSON
+{ 
+    "options": [ { "value": string, "text": string } ] 
+} 
+```
+
+##### type: replace
+
+```JSON
+{ 
+    "regex": "string(RegExp)",
+    "replacement": string 
+}
+```
+
+#### expression
+
+```expression``` define objeto que representa função a ser aplicada a campo. O objeto pode ser subdividido em três tipos:
+- *exp* (string): define uma expressão a ser aplicada. Este objeto contém a propriedade ```fn``` definindo a função a ser utilizada e os argumentos a serem utilizados pela função ```args```:
+    - ```fn``` (string): define a função a ser utilizada ```concat``` ou ```ternary```.
+    - ```args``` (array): define argumentos a serem utilizados pela função. Pode ser definido tanto por variáveis ou literais (```variable```, ```literal```) quanto por outras expressões (```exp```) contendo funções.
+- *variable* (string): define um campo que deve ser utilizado como argumento da função;
+- *literal* (string): define um literal que deve ser utilizado como argumento da função.
+
+```json
+{
+    "type": "exp",
+    "exp": {
+        "fn": "ternary",
+        "args": [
+            { 
+                "type": "variable",
+                "field": "proprietario.numeroRequisicao"
+            },
+            {
+                "type": "exp",
+                "exp": {
+                    "fn": "concat",
+                    "args": [
+                        {
+                            "type": "literal",
+                            "field": " - "
+                        },
+                        {
+                            "type": "variable",
+                            "field": "proprietarioType"
+
+                        },
+                        {
+                            "type": "variable",
+                            "field": "proprietario.numeroRequisicao"
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "variable",
+                "field": "proprietario.quantidade"
+            }
+        ]
+    }
+}
+```
 
 
 

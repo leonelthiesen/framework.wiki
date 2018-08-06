@@ -121,8 +121,8 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 
 ```JSON
 { 
-    "trueText": string = [tradução],
-    "falseText": string = [tradução] 
+    "trueText": "string",
+    "falseText": "string"
 }
 ```
 
@@ -137,7 +137,7 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 
 ```JSON
 { 
-    "options": [ { "value": string, "text": string } ] 
+    "options": [ { "value": "string", "text": "string" } ] 
 } 
 ```
 
@@ -146,7 +146,7 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 ```JSON
 { 
     "regex": "string(RegExp)",
-    "replacement": string 
+    "replacement": "string"
 }
 ```
 
@@ -199,14 +199,114 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 }
 ```
 
+## Exemplo
 
+```JSON
+{
+    "metaData": {
+        "header-information": {
+            "report-name": "Relatório de Pendências",
+            "date": "10/2012",
+            "filters": []
+        },
+        "headers": [
+            {
+                "field": "dataHoraLembrete",
+                "type": "date",
+                "style": {
+                    "hAlignment": "left"
+                },
+                "description": "Data Lembrete",
+                "showAggregation": false,
+                "aggregationType": "last",
+                "formatOptions": {
+                    "type": "date",
+                    "format": "DD/MM/YYYY - HH:mm"
+                }
+            },
+            {
+                "field": "proprietarioId",
+                "expression": {
+                    "type": "exp",
+                    "exp": {
+                        "fn": "ternary",
+                        "args": [
+                            { 
+                                "type": "variable",
+                                "field": "proprietario.numeroRequisicao"
+                            },
+                            {
+                                "type": "exp",
+                                "exp": {
+                                    "fn": "concat",
+                                    "args": [
+                                        {
+                                            "type": "literal",
+                                            "field": " - "
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "field": "proprietarioType"
 
-O interface ```geradorPdfService``` é responsável por implementar a lógica de renderização do relatório e possui como parâmetros:
-- ```isLandscape``` : Para definição 
-- ```size``` : objeto de tipo ```{ height: string, width: string }``` que define tamanho de página do relatório.
-- ```templatePath``` : define o caminho no backend para _template_ de relatório.
-- ```metaData``` :  define características de organização da tabela do relatório.
-- ```data``` : define consulta para api do backend que retorna os dados que serão utilizados no relatório.
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "field": "proprietario.numeroRequisicao"
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "type": "exp",
+                                "exp": {
+                                    "fn": "concat",
+                                    "args": [
+                                        {
+                                            "type": "literal",
+                                            "field": " - "
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "field": "proprietarioType"
+                                        },
+                                        {
+                                            "type": "variable",
+                                            "field": "proprietarioId"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                "type": "number",
+                "style": {
+                    "hAlignment": "left"
+                },
+                "description": "Nº Requisição/Cód. Item",
+                "showAggregation": false,
+                "aggregationType": "last",
+                "formatOptions": {
+                }
+            }
+        ],
+        "breaksGrouping": false,
+        "breaks": [
+        ],
+        "sorting": ["dataHoraLembrete ASC"]
+    },
+    "mainModel": "pendencia",
+    "query" : {
+        "filter": {
+            "include": ["proprietario"],
+            "where": {
+                "proprietarioType": "TIPO DO PROPRIETARIO",
+                "proprietarioId": "IDENTIFICADOR DO PROPRIETARIO"
+            }
+        }
+    }
+}
+```
 
 
 

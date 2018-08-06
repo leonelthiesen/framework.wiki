@@ -1,20 +1,20 @@
 # Renderizador de Relatórios
 
-O serviço expõe ponto de acesso da api do backend ```/relatorio```, e possui como funcionalidade a renderização de relatórios com base em **consulta** e **arquivo de configurações** contidos em objeto ```JSON``` inserido no corpo de requisição ```POST```.
+O serviço expõe ponto de acesso da api (```POST /relatorio```) do backend renderiza relatórios com base em objeto que contém configurações de consulta e /query/ para consulta dos dados contidos em relatório.
 
 ## Objeto de configuração
 
 O objeto de configuração define a forma como o relatório será apresentado. Possui duas propriedades principais: ```metaData``` e ```query```.
-- ```metaData``` : Define como os dados serão representados.
+- ```metaData``` : Define como os dados serão apresentados.
 - ```query``` : Define quais dados serão apresentados. O formato do objeto aceito é compatível com o objeto [query](https://loopback.io/doc/en/lb3/Querying-data.html) da API Node do Loopback.
 
 ### metaData
 
 ```metaData``` precisa conter as seguintes propriedades:
 - ```header-information``` (objeto): _objeto_ que define informações gerais do relatório e respeita o seguinte [formato](#header-information);
-- ```headers``` (array<header>): _array_ que define as colunas da tabela do relatório. Cada _header_ respeita o seguinte [formato](#header);
+- ```headers``` (array<[header](#header)>): _array_ que define as colunas da tabela do relatório;
 - ```group-break-headers``` (boolean) : define se as quebras devem-ser agrupadas em apenas uma linha;
-- ```breaks``` (array<break>, opcional) : _array_ que define quais as quebras que devem ser realizadas. cada _break_ respeita o seguinte [formato](#break);
+- ```breaks``` (array<[break](#break)>, opcional) : _array_ que define quais as quebras que devem ser realizadas;
 - ```sorting``` : _array de strings_ que estipula a ordenação dos dados. Cada _string_ é constituida pelo campo a ser ordenado e o tipo de ordenação ```nome_campo ASC``` (ascendente)  ou ```nome_campo DESC``` (descendente).
 
 ```json
@@ -55,12 +55,28 @@ Contém informações gerais do relatório:
 Contém propriedades que definem como a coluna de dado será apresentada na tabela do relatório:
 - ```field``` (string): nome do campo que conta no resultado da pesquisa realizada ([query](#query));
 - ```type``` (string): string descrevendo o tipo de campo: _string_, _number_ ou _boolean_;
-- ```style``` (objeto): contém objeto com formato ```{ "hAlignment": string }``` definindo o alinhamento do campo a esquerda ("left"), a direita ("right") ou centralizado ("center"); 
+- ```style``` (objeto): contém objeto com formato ```{ "hAlignment": string }``` definindo o alinhamento do campo. os alinhamentos podem ser definidos por ```left``` (a esquerda), ```right``` (a direita), ```center``` (centralizado);
 - ```description``` (string): campo de descrição da coluna;
-- ```showAggregation``` (boolean): define se coluna mostrará valor agregado no rodapé geral de total.
+- ```showAggregation``` (boolean): define se coluna mostrará valor agregado no rodapé geral.
 - ```aggregationType``` (string): define qual função de agregação deve ser utilizada: _sum_ (soma de todos campos), _last_ (conservar último campo), _count_ (contagem de campos);
-- ```formatOptions``` (objeto): objeto que define como os valores devem ser formatados. O objeto possui o seguinte [formato](#formatOptions); 
-- ```expression``` (objeto): define expressão a ser aplicada em campo. O objeto possui o seguinte [formato](#expression).
+- [```formatOptions```](#formatOptions) (objeto): objeto que define como os valores devem ser formatados;
+- [```expression```](#expression) (objeto): define expressão a ser aplicada em campo. O objeto possui o seguinte [formato](#expression).
+
+```JSON
+{
+    "field": "dataHoraLembrete",
+    "type": "date",
+    "style": {
+        "hAlignment": "left"
+    },
+    "description": "Data Lembrete",
+    "showAggregation": false,
+    "aggregationType": "last",
+    "formatOptions": {
+        "type": "date",
+        "format": "DD/MM/YYYY - HH:mm"
+}
+```
 
 #### break
 O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ deve conter as seguintes propriedades:
@@ -86,6 +102,14 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 
 ```formatOptions``` define a forma como os dados devem ser formatados. Este objeto pode conter as propriedades opcionais ```sufix``` e ```prefix``` que definem um sufixo e prefixo a ser aplicado em conjunto do valor. Além disso o objeto pode conter a propriedade ```type``` que define outros atributos para especificação do tipo de formatação do campo. A seguir estão a definição dos objetos conforme ```type```:
 ##### type: string
+- ```maxLength``` (number): define o tamanho máximo de caracteres que o número possui;
+- ```trucateMode``` (number) : realiza trucamento por ```0``` (palavra) ou ```1``` (linha);
+- ```showEllipsis``` (boolean): mostra elipses quando atingir ```maxLength```;
+- ```trim``` (boolean): remove espaços em branco no começo e fim de linha;
+- ```charCase```(number): Todos caracteres em ```1``` (caixa alta) ou  ```2``` (caixa baixa);
+- ```firstCharCase``` (number): Primeiro caracter de lina em ```1``` (caixa alta) ou ```2``` (caixa baixa);
+- ```wordFirstCharCase``` (number): Primeiro caractere de cada palavra em ```1``` (caixa alta) ou ```2``` (caixa baixa).
+
 ```JSON
 {
   "maxLength": "number",
@@ -99,6 +123,15 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 ```
 
 ##### type: number
+- ```showThousandSeparator``` (boolean): mostrar separador de centenas;
+- ```thousandSeparator``` (string): separador de centenas;
+- ```decimalSeparator``` (string): Separador de decimais. Mostra separador por padrão ou remove separador definido ```0```;
+- ```decimals``` (number): Quantidade de casas decimais a serem exibidas;
+- ```forceDecimals``` (boolean): Fixa quantidade de casas decimais ao valor de ```decimals```;
+- ```maxWidth``` (number): Acrescenta preenchimento de espaços vazios caso numero de casas decimais for menor a ```decimals```;
+- ```scaleTextAsDecimalSeparator``` (boolean): utiliza o multiplicador definido em ```scales``` como separador conforme quantidade de casas decimais da escala.
+- ```scales``` (array<objeto>): Define os tipos de escalas a serem utilizadas. A escala com número absoluto maior possui maior precedência no array. Deve seguir o formato: ```{ "factor": "number", "text": "string" }```. 
+
 ```JSON
 {
   "thousandSeparator": "string",
@@ -118,6 +151,7 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 ```
 
 ##### type: boolean
+Substituição dos valores valores booleanos ```true``` e ```false```;
 
 ```JSON
 { 
@@ -127,6 +161,8 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 ```
 
 ##### type: date
+Formatação para datas. Recebe o mesmo padrão de formato de datas utilizado pela biblioteca ```moment```;
+
 ```JSON
 {
     "format": "string"
@@ -134,6 +170,7 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 ```
 
 ##### type: mapping
+Substituição do valor do campo pela texto definido.
 
 ```JSON
 { 
@@ -142,7 +179,7 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 ```
 
 ##### type: replace
-
+Substituição do valor do campo conforme expressão regular para campo definido em ```replacement```.
 ```JSON
 { 
     "regex": "string(RegExp)",
@@ -152,12 +189,13 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 
 #### expression
 
-```expression``` define objeto que representa função a ser aplicada a campo. O objeto pode ser subdividido em três tipos:
-- *exp* (string): define uma expressão a ser aplicada. Este objeto contém a propriedade ```fn``` definindo a função a ser utilizada e os argumentos a serem utilizados pela função ```args```:
+```expression``` define expressão a ser aplicada a campo. Este objeto contém a propriedade ```type``` que define o tipo de expressão a ser aplicada. Os tipos que ```type``` pode receber são:
+    
+- *exp* (string): define uma função a ser aplicada. Este objeto contém ```fn``` (a função a ser aplicada) e ```args``` (os argumentos que serão utilizados pela função) :
     - ```fn``` (string): define a função a ser utilizada ```concat``` ou ```ternary```.
     - ```args``` (array): define argumentos a serem utilizados pela função. Pode ser definido tanto por variáveis ou literais (```variable```, ```literal```) quanto por outras expressões (```exp```) contendo funções.
-- *variable* (string): define um campo que deve ser utilizado como argumento da função;
-- *literal* (string): define um literal que deve ser utilizado como argumento da função.
+- *field* (string): define um campo que deve ser utilizado como argumento da função. Possui o formato: ```{ "type": "field", "value": "valor" }```;
+- *literal* (string): define um literal que deve ser utilizado como argumento da função. Possui o formato: ```{ "type": "literal", "value": "valor" }```.
 
 ```json
 {

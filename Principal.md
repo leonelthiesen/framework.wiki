@@ -42,6 +42,10 @@ Utilizar o gerador do próprio framework para criar os arquivos referentes ao CR
 Utilizar o TSLINT no projeto. Se disponível utilizar um plugin para validar o código usando TSLINT em momento de edição.
 Para o VSCode existe o plugin chamado eg2.tslint.
 
+### Serviços
+- [Relatórios](Renderizador de Relatórios)
+
+
 Front-end
 ---------------------------------
 Será desenvolvido com [Typescript](https://www.typescriptlang.org/) e [Angular](https://angular.io/).

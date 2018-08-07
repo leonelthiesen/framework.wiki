@@ -26,6 +26,7 @@ O objeto de configuração define a forma como o relatório será apresentado. P
         "breaks": [ "break", "break", "..." ],
         "sorting": [ "id_usuario ASC", "cod_item DESC", "..." ],
         "query": "query"
+    }
 }
 ```
 #### header-information

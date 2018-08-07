@@ -72,6 +72,7 @@ Contém propriedades que definem como a coluna de dado será apresentada na tabe
     "formatOptions": {
         "type": "date",
         "format": "DD/MM/YYYY - HH:mm"
+    }
 }
 ```
 

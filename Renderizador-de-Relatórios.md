@@ -1,34 +1,30 @@
 # Renderizador de Relatórios
 
-O serviço expõe ponto de acesso da api (```POST /relatorio```) do backend renderiza relatórios com base em objeto que contém configurações de consulta e /query/ para consulta dos dados contidos em relatório.
+O serviço expõe ponto de acesso da api (```POST /relatorio```) do _backend_ e tem como funcionalidade a renderização de  relatórios com base no objeto de configurações fornecido através do corpo do _request_.
 
 ## Objeto de configuração
 
 O objeto de configuração define a forma como o relatório será apresentado. Possui duas propriedades principais: ```metaData``` e ```query```.
-- ```metaData``` : Define como os dados serão apresentados.
+- [```metaData```](#metaData) : Define como os dados serão apresentados.
 - ```query``` : Define quais dados serão apresentados. O formato do objeto aceito é compatível com o objeto [query](https://loopback.io/doc/en/lb3/Querying-data.html) da API Node do Loopback.
 
 ### metaData
 
-```metaData``` precisa conter as seguintes propriedades:
-- ```header-information``` (objeto): _objeto_ que define informações gerais do relatório e respeita o seguinte [formato](#header-information);
-- ```headers``` (array<[header](#header)>): _array_ que define as colunas da tabela do relatório;
+```metaData``` contém as seguintes propriedades:
+- [```header-information```](#header-information) (objeto): _objeto_ que define informações gerais do relatório;
+- ```headers``` (array<[header](#header)>) : _array_ que define quais colunas estarão presentes na tabela do relatório;
 - ```group-break-headers``` (boolean) : define se as quebras devem-ser agrupadas em apenas uma linha;
-- ```breaks``` (array<[break](#break)>, opcional) : _array_ que define quais as quebras que devem ser realizadas;
-- ```sorting``` : _array de strings_ que estipula a ordenação dos dados. Cada _string_ é constituida pelo campo a ser ordenado e o tipo de ordenação ```nome_campo ASC``` (ascendente)  ou ```nome_campo DESC``` (descendente).
+- ```breaks``` (array<[break](#break)>, opcional) : define as quebras do relatório;
+- ```sorting``` (array<string>, opcional): _array de strings_ que estipula a ordenação dos dados. Cada _string_ é constituida pelo campo a ser ordenado e o tipo de ordenação ```nome_campo ASC``` (ascendente)  ou ```nome_campo DESC``` (descendente).
 
 ```json
 {
     "metaData": {
-        "header-information": {
-            "report-name": "Relatório de Pendências",
-            "date": "10/2012",
-            "filtros": [ "" ]
-        },
-        "headers": [ "header", "header", "...r" ],
+        "header-information": { "..." },
+        "headers": [ "header", "header", "..." ],
         "group-break-headers": true,
         "breaks": [ "break", "break", "..." ],
-        "sorting": [ "string", "string", "..." ],
+        "sorting": [ "id_usuario ASC", "cod_item DESC", "..." ],
         "query": "query"
 }
 ```
@@ -37,9 +33,9 @@ O objeto de configuração define a forma como o relatório será apresentado. P
 Contém informações gerais do relatório:
 - ```business-name``` (string, opcional): nome da empresa;
 - ```cnpj``` (string, opcional) : cnpj da empresa;
-- ```report-name``` (string) : Nome do relatório;
-- ```date``` (string) : Data de geração do relatório;
-- ```filters``` (array<string>): array contendo os filtros utilizados no relatório;
+- ```report-name``` (string) : nome do relatório;
+- ```date``` (string) : data de geração do relatório;
+- ```filters``` (array<string>): _array_ contendo os filtros utilizados no relatório;
 
 ```json
 {
@@ -47,20 +43,20 @@ Contém informações gerais do relatório:
     "cnpj": "60.194.990/0022-00",
     "report-name": "Relatório Honorário Médico",
     "date": "10-12-2012 15:00",
-    "extra": [ "Número de Requisição: 2867", "Quantidade de Items: 2" ]
+    "filters": [ "Número de Requisição: 2867", "Quantidade de Items: 2" ]
 }
 ```
 #### header
 
 Contém propriedades que definem como a coluna de dado será apresentada na tabela do relatório:
-- ```field``` (string): nome do campo que conta no resultado da pesquisa realizada ([query](#query));
+- ```field``` (string): nome de propriedade presente no objeto de retorno da pesquisa realizada conforme o objeto ([query](#query));
 - ```type``` (string): string descrevendo o tipo de campo: _string_, _number_ ou _boolean_;
-- ```style``` (objeto): contém objeto com formato ```{ "hAlignment": string }``` definindo o alinhamento do campo. os alinhamentos podem ser definidos por ```left``` (a esquerda), ```right``` (a direita), ```center``` (centralizado);
-- ```description``` (string): campo de descrição da coluna;
+- ```style``` (objeto): especifica o alinhamento de determinado campo. ```{ "hAlignment": "string" }``` pode conter os valores: ```left``` (a esquerda), ```right``` (a direita), ```center``` (centralizado);
+- ```description``` (string): campo de descrição da coluna presente no cabeçalho da tabela;
 - ```showAggregation``` (boolean): define se coluna mostrará valor agregado no rodapé geral.
 - ```aggregationType``` (string): define qual função de agregação deve ser utilizada: _sum_ (soma de todos campos), _last_ (conservar último campo), _count_ (contagem de campos);
 - [```formatOptions```](#formatOptions) (objeto): objeto que define como os valores devem ser formatados;
-- [```expression```](#expression) (objeto): define expressão a ser aplicada em campo. O objeto possui o seguinte [formato](#expression).
+- [```expression```](#expression) (objeto): define expressão a ser aplicada em campo.
 
 ```JSON
 {
@@ -79,12 +75,12 @@ Contém propriedades que definem como a coluna de dado será apresentada na tabe
 ```
 
 #### break
-O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ deve conter as seguintes propriedades:
-- ```field``` (string): campo presente em consulta que deve ser utilizado para quebra;
-- ```descriptions``` (array<objeto>): contém campos que devem ser utilizados para descrição de quebra. Deve possuir o seguinte formato: ```{ "description": "Descrição para campo", "field": "nome de campo" }```;
+O objeto _break_ define o campo utilizado para quebra de relatório. Cada _break_ deve conter as seguintes propriedades:
+- ```field``` (string): nome de propriedade presente no objeto de retorno da pesquisa realizada conforme o objeto ([query](#query));
+- ```descriptions``` (array<objeto>): contém campos que devem ser utilizados para descrição de quebra. Deve possuir o seguinte formato: ```{ "description": "Descrição para campo", "field": "nome_propriedade" }```;
 - ```order``` (string): define o tipo de ordenação "ASC" (ascendente) e "DESC" (descendennte);  
 - ```footerDescription``` (string): descrição para rodapé;
-- ```footerFields``` (array<objeto>, opcional) : define quais campos de rodapé devem ser mostrados em conjunto de suas funções de agregação (_sum_, _last_, _count_). O objeto deve respeitar o seguinte formato: ```{ "field": "campo", "aggregationType": "funcao de agregacao" }```. 
+- ```footerFields``` (array<objeto>, opcional) : define quais campos de rodapé devem ser mostrados e quais funções de agregação cada campo possui (_sum_, _last_, _count_). O objeto deve respeitar o seguinte formato: ```{ "field": "campo", "aggregationType": "funcao_de_agregacao" }```. 
 
 ```JSON
 { 
@@ -93,7 +89,8 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
     "order": "ASC",
     "footerDescription": "Total por Requisicao",
     "footerFields": [
-	{ "field" : "items.valorUnitario", "aggregationType": "sum" }
+	{ "field" : "items.valorUnitario", "aggregationType": "sum" },
+	{ "field" : "items.descricao", "aggregationType": "count" }
     ]
 }
 ```
@@ -101,19 +98,20 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 #### formatOptions
 
 ```formatOptions``` define a forma como os dados devem ser formatados. Este objeto pode conter as propriedades opcionais ```sufix``` e ```prefix``` que definem um sufixo e prefixo a ser aplicado em conjunto do valor. Além disso o objeto pode conter a propriedade ```type``` que define outros atributos para especificação do tipo de formatação do campo. A seguir estão a definição dos objetos conforme ```type```:
+
 ##### type: string
 - ```maxLength``` (number): define o tamanho máximo de caracteres que o número possui;
-- ```trucateMode``` (number) : realiza trucamento por ```0``` (palavra) ou ```1``` (linha);
+- ```trucateMode``` (number) : realiza truncamento por ```0``` (palavra) ou ```1``` (linha);
 - ```showEllipsis``` (boolean): mostra elipses quando atingir ```maxLength```;
 - ```trim``` (boolean): remove espaços em branco no começo e fim de linha;
-- ```charCase```(number): Todos caracteres em ```1``` (caixa alta) ou  ```2``` (caixa baixa);
-- ```firstCharCase``` (number): Primeiro caracter de lina em ```1``` (caixa alta) ou ```2``` (caixa baixa);
-- ```wordFirstCharCase``` (number): Primeiro caractere de cada palavra em ```1``` (caixa alta) ou ```2``` (caixa baixa).
+- ```charCase```(number): muda todos caracteres para ```1``` (caixa alta) ou  ```2``` (caixa baixa);
+- ```firstCharCase``` (number): muda primeiro caracter de lina para ```1``` (caixa alta) ou ```2``` (caixa baixa);
+- ```wordFirstCharCase``` (number): muda caractere de cada palavra para ```1``` (caixa alta) ou ```2``` (caixa baixa).
 
 ```JSON
 {
   "maxLength": "number",
-  "truncateMode": "1|undefined",
+  "truncateMode": "0|1",
   "showEllipsis": "bollean",
   "trim": "boolean",
   "charCase": "1:Uppercase|2:lowercase",
@@ -123,12 +121,12 @@ O objeto _break_ define campo utilizado para quebra de relatório. Cada _break_ 
 ```
 
 ##### type: number
-- ```showThousandSeparator``` (boolean): mostrar separador de centenas;
-- ```thousandSeparator``` (string): separador de centenas;
-- ```decimalSeparator``` (string): Separador de decimais. Mostra separador por padrão ou remove separador definido ```0```;
+- ```showThousandSeparator``` (boolean): define se deve mostrar separador de centenas;
+- ```thousandSeparator``` (string): define o separador de centenas;
+- ```decimalSeparator``` (string): separador de decimais. Mostra separador por padrão ou remove separador definido ```0```;
 - ```decimals``` (number): Quantidade de casas decimais a serem exibidas;
 - ```forceDecimals``` (boolean): Fixa quantidade de casas decimais ao valor de ```decimals```;
-- ```maxWidth``` (number): Acrescenta preenchimento de espaços vazios caso numero de casas decimais for menor a ```decimals```;
+- ```maxWidth``` (number): Acrescenta preenchimento de espaços vazios caso número de casas decimais for menor a ```decimals```;
 - ```scaleTextAsDecimalSeparator``` (boolean): utiliza o multiplicador definido em ```scales``` como separador conforme quantidade de casas decimais da escala.
 - ```scales``` (array<objeto>): Define os tipos de escalas a serem utilizadas. A escala com número absoluto maior possui maior precedência no array. Deve seguir o formato: ```{ "factor": "number", "text": "string" }```. 
 
@@ -170,7 +168,7 @@ Formatação para datas. Recebe o mesmo padrão de formato de datas utilizado pe
 ```
 
 ##### type: mapping
-Substituição do valor do campo pela texto definido.
+Substituição do valor do campo conforme text definido.
 
 ```JSON
 { 

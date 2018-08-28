@@ -129,7 +129,7 @@ Deve-se também alterar o arquivo `angular.json` da seguinte forma:
 }
 ```
 
-* Com as alterações acima incluídas dentro dos objetos `build` > `configurations` e `serve` > `configurations` já será possível rodar o sistema ou rodar um build utilizando o `--configuration=` informando a sigla do idioma após o `ng serve` ou após o `ng build`: `ng serve --configuration=pt-BR` ou `ng build --prod --configuration=en-US`;
+Com as alterações acima incluídas dentro dos objetos `build` > `configurations` e `serve` > `configurations` já será possível rodar o sistema ou rodar um build utilizando o `--configuration=` informando a sigla do idioma após o `ng serve` ou após o `ng build`: `ng serve --configuration=pt-BR` ou `ng build --prod --configuration=en-US`;
 
 ## Utilizando o i18n:
 

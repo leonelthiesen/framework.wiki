@@ -1,3 +1,5 @@
+Devido as necessidades de estar preparado para que os sistemas criados com o framework possam ser rodados com vários idiomas, por padrão vamos utilizar os idiomas Português-BR, Inglês-USA e Espanhol;
+
 ## Ferramenta:
 O framework utilizara as ferramentas do angular i18n para que possa trabalhar com vários idiomas;
 

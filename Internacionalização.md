@@ -9,24 +9,23 @@ Para implementar o Angular i18n no projeto é necessário criar uma pasta chamad
 
 Deve-se também alterar o arquivo `angular.json` da seguinte forma:
 
-`
-{
-  ...
-      "architect": {
-        "build": {
-          ...
-          "configurations": {
-            "production-pt-BR": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
-                }
-              ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
+`{`
+`  ...`
+`      "architect": {`
+`        "build": {`
+`          ...`
+`          "configurations": {`
+`            "production-pt-BR": {`
+`              "fileReplacements": [`
+`                {`
+`                  "replace": "src/environments/environment.ts",`
+`                  "with": "src/environments/environment.prod.ts"`
+`                }`
+`              ],`
+`              "optimization": true,`
+`              "outputHashing": "all",`
+`              "sourceMap": false,`
+`              "extractCss": true,`
               "namedChunks": false,
               "aot": true,
               "extractLicenses": true,
@@ -135,4 +134,3 @@ Deve-se também alterar o arquivo `angular.json` da seguinte forma:
     },
     ...
 }
-`

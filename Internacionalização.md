@@ -4,7 +4,7 @@ Devido as necessidades de estar preparado para que os sistemas criados com o fra
 O framework utilizara as ferramentas do angular i18n para que possa trabalhar com vários idiomas;
 
 ## Implementação:
-Para implementar o Angular i18n no projeto é necessário criar uma pasta chamada locale dentro da pasta src do projeto que será criado, dentro dessa pasta devem ser criados três arquivos:
+Para implementar o Angular i18n no projeto é necessário criar uma pasta chamada `locale` dentro da pasta `src` do projeto que será criado, dentro dessa pasta devem ser criados três arquivos:
 * `messages.pt-BR.xlf`
 * `messages.es.xlf`
 * `messages.en-US.xlf`

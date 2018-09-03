@@ -110,13 +110,13 @@ Deve-se também alterar o arquivo `angular.json` da seguinte forma:
       ...
       "configurations": {
           "pt-BR": {
-              "browserTarget": "translations-prj:build:pt-BR"
+              "browserTarget": "NOME_DO_PROJETO:build:pt-BR"
           },
           "en-US": {
-              "browserTarget": "translations-prj:build:en-US"
+              "browserTarget": "NOME_DO_PROJETO:build:en-US"
           },
           "es": {
-              "browserTarget": "translations-prj:build:es"
+              "browserTarget": "NOME_DO_PROJETO:build:es"
           },
           ...
       }

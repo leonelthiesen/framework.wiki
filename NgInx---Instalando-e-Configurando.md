@@ -41,10 +41,11 @@ Feito as alterações acima salve e feche o arquivo.
 Para usar o redirecionamento de proxy é necessário abrir o arquivo de configuração no local onde foi instalado/extraído o nginx e procure pelo arquivo `nginx\conf\nginx.conf` no caso do Windows ou `/etc/nginx/nginx.conf` no caso do Linux.
 
 Após abrir o arquivo vá até o objeto `server` e crie um novo objeto chamado `location` e ao seu lado insira a rota desejada, exemplo:
+```
+location /api/ {
 
-> location /api/ {
-
-> }
+}
+```
 
 Feito isso dentro do objeto `location` criado é necessário adicionar algumas seguintes configurações:
 
@@ -54,13 +55,14 @@ Feito isso dentro do objeto `location` criado é necessário adicionar algumas s
 * `proxy_set_header   Host $host;`
 
 Exemplo: 
-
-> 		location /back/ {
-> 			rewrite /back/(.*) /  break;
-> 			proxy_pass         http://localhost:5000;
-> 			proxy_redirect     off;
-> 			proxy_set_header   Host $host;
-> 		}
+```
+location /back/ {
+  rewrite /back/(.*) /  break;
+  proxy_pass         http://localhost:5000;
+  proxy_redirect     off;
+  proxy_set_header   Host $host;
+}
+```
 
 Feito isso salve e feche o arquivo.
 

@@ -50,5 +50,6 @@ Para mantermos um padrão de visualização e entendimento dos commits feitos de
 
 Iremos informar o número/número item do chamado em pequeno resumo de que alterações estão sendo feitas dentro daquele commit. **Exemplo**: 20001.5 - Criado novos componentes para a tela de lista de usuários.
 
+### Outras orientações
 Para concluir, toda feature, bugfix devem ter origem em um chamado ou item do portal micromed sem excessões.
 E todos os releases devem ter o número da sua versão informado corretamente de acordo com as alterações realizadas nele.

@@ -50,6 +50,17 @@ Para mantermos um padrão de visualização e entendimento dos commits feitos de
 
 Iremos informar o número/número item do chamado em pequeno resumo de que alterações estão sendo feitas dentro daquele commit. **Exemplo**: 20001.5 - Criado novos componentes para a tela de lista de usuários.
 
+### Orientação do número da versão do release
+Para manter um padrão comum do número da versão de um release iremos seguir o mesmo padrão de numeração de versão utilizada pelo GitHub, essa numeração sempre será composta de **3 números** divididos por **.**. Exemplo: release_3.7.18.
+
+O primeiro número que aparece da esquerda para direita deve ser alterado quando existem grandes alterações nos releases que impactam em até mesmo em coisas que não foram alteradas e que mexem de certa forma com o funcionamento total do sistema.
+
+O segundo número que aparece da esquerda para a direita deve ser alterado quando existem chamados que foram feitos ou alterados mas que não tem grande impacto ou não alteram o funcionamento geral do restante do sistema.
+
+O terceiro número que aparece da esquerda para a direita deve ser alterado quando o releases possui ou se trata de uma correção de bug ou erro dentro do sistema.
+
+Cabe a equipe de desenvolvimento identificar os chamados que irão estar dentro de cada release e verificar o que eles alteram e fazem dentro do sistema para chegar ao número correto da versão do release.
+
 ### Outras orientações
 Para concluir, toda feature, bugfix devem ter origem em um chamado ou item do portal micromed sem excessões.
 E todos os releases devem ter o número da sua versão informado corretamente de acordo com as alterações realizadas nele.

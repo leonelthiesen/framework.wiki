@@ -55,7 +55,7 @@ Para mantermos um padrão de visualização e entendimento dos commits feitos de
 Iremos informar o número/número item do chamado em pequeno resumo de que alterações estão sendo feitas dentro daquele commit. **Exemplo**: 20001.5 - Criado novos componentes para a tela de lista de usuários.
 
 ### Orientação do número da versão do release
-Para manter um padrão comum do número da versão de um release iremos seguir o mesmo padrão de numeração de versão utilizada pelo GitHub, essa numeração sempre será composta de **3 números** divididos por **.**. Exemplo: release_3.7.18.
+Para manter um padrão comum do número da versão de um release iremos seguir o mesmo padrão de numeração de versão utilizada pelo GitHub, essa numeração sempre será composta de **3 números** divididos por **. (ponto)**. Exemplo: release_3.7.18.
 
 O primeiro número que aparece da esquerda para direita deve ser alterado quando existem grandes alterações nos releases que impactam em até mesmo em coisas que não foram alteradas e que mexem de certa forma com o funcionamento total do sistema.
 

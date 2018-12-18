@@ -1,7 +1,8 @@
 Com base nas nossas necessidades resolvemos adotar um modelo de trabalhar com o git um pouco diferente a mais convencional (GitFlow), alterando um pouco a forma de se trabalhar para que possamos ter agilidade no desenvolvimento sem perder a segurança de código.
 
 Abaixo irão poder ver um pequeno esquema ilustrado e como funciona o processo de trabalho que iremos utilizar no git.
-![Git](https://i.imgur.com/SETUbrh.png)
+
+![](https://i.imgur.com/SETUbrh.png)
 
 ### Branchs Infinitas
 Iremos sempre trabalhar com apenas uma branch infinita e ela irá se chamar **Master**. Essa branch será o que refletirá o que estará no servidor atualizado e que os clientes tem acesso, em suma, quando atualizada a master os servidores que possuem os sistemas daquele projeto em questão devem ser atualizados em seguida.

@@ -57,7 +57,7 @@ Feito isso dentro do objeto `location` criado é necessário adicionar algumas s
 Exemplo: 
 ```
 location /back/ {
-  rewrite /back/(.*) /  break;
+  rewrite /back/(.*) /$1  break;
   proxy_pass         http://localhost:5000;
   proxy_redirect     off;
   proxy_set_header   Host $host;

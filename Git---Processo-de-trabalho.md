@@ -14,10 +14,10 @@ E para concluir **toda branch seja ela de releases, bugfix ou feature deve ser c
 ### Iniciando uma Feature
 Para se iniciar uma feature iremos fazer um check out na branch **master** e iremos criar uma branch a partir dela.
 
-Todas as features devem ter um padrão de nomenclatura, esse padrão irá ser seguinte maneira. O desenvolvedor irá identificar qual é o chamado/item do chamado que originou aquela demanda e irá usar aquele número para identificar a branch.
+Todas as features devem ter um padrão de nomenclatura, esse padrão irá ser seguinte maneira. O desenvolvedor irá identificar qual é o chamado/item do chamado que originou aquela demanda e irá usar aquele número para identificar a branch o do que ele se trata uma implementação (feat) ou correção (fix).
 
-Caso o desenvolvedor for trabalhar em todo um chamado a branch irá conter o **número do chamado**. **Exemplo**: 20001;
-Caso o desenvolvedor for trabalhar em apenas um item do chamado a branch deve conter o **número do chamado** seguido por um **.** e o **número do item**. **Exemplo**: 20001.1;
+Caso o desenvolvedor for trabalhar em todo um chamado a branch irá conter o tipo de trabalho (**feat_** ou **fix_**) seguido pelo **número do chamado**. **Exemplo**: feat_20001;
+Caso o desenvolvedor for trabalhar em apenas um item do chamado a branch deve conter o tipo de trabalho (**feat_** ou **fix_**) seguido pelo **número do chamado** e por um **.** e o **número do item**. **Exemplo**: fix_20001.1;
 
 Após criada a branch do feature fazer um **check out** na mesma e iniciar as alterações solicitadas no chamado do portal micromed.
 
@@ -30,7 +30,7 @@ Caso a branch do release ao qual aquele chamado não esteja criada ainda, será 
 ### Branch de Releases
 Para criar a branch de releases iremos fazer um check out na branch **master** e iremos criar uma branch a partir dela.
 
-Todos os releases devem ter um padrão de nomenclatura, esse padrão irá ser da seguinte maneira. O desenvolvedor irá verificar qual é a versão ser atualizada no sistema naquele release e informar o nome com a palavra **release**, seguido por um **_** e o **número da versão**. **Exemplo**: releases_1.2.1;
+Todos os releases devem ter um padrão de nomenclatura, esse padrão irá ser da seguinte maneira. O desenvolvedor irá verificar qual é a versão a ser atualizada no sistema naquele release e informar o nome com a palavra **release**, seguido por um **_** e o **número da versão**. **Exemplo**: releases_1.2.1;
 
 Quando todos os chamados do release forem feitos merge dentro da **branch dos releases** será necessário pegar o conteúdo da branch e disponibilizar para ser testado e homologado.
 
@@ -39,7 +39,7 @@ Quando tudo estiver aprovado e finalizado será necessário fazer um **check out
 ### Realizando um concerto de bug
 Em caso de um bug ou erro que deva ser corrigido com certa urgência no servidor iremos fazer o mesmo processo que é feito com uma feature e com os releases porém contendo somente o chamado do bug ou erro.
 
-Irá ser criado uma branch a partir da **master** com o número do **chamado ou chamado e item** mencionado na explicação da nomenclatura dos features.
+Irá ser criado uma branch a partir da **master** com o tipo de trabalho (_feat ou _fix) com o número do **chamado ou chamado e item** mencionado na explicação da nomenclatura dos features.
 
 Após criado o branch para a correção do bug ou erro deve se fazer um **check out** nessa branch, realizar a correção e fazer o commit e push da branch e seu conteúdo.
 
@@ -52,7 +52,7 @@ Depois de aprovada o release com a correção do bug ou erro é feito um **check
 ### Padrão de mensagens de commits
 Para mantermos um padrão de visualização e entendimento dos commits feitos dentro das branchs vamos seguir a seguinte orientação:
 
-Iremos informar o número/número item do chamado em pequeno resumo de que alterações estão sendo feitas dentro daquele commit. **Exemplo**: 20001.5 - Criado novos componentes para a tela de lista de usuários.
+Iremos informar o tipo de trabalho (feat_ ou fix_) seguido pelo número ou número ponto item do chamado em pequeno resumo de que alterações estão sendo feitas dentro daquele commit. **Exemplo**: feat_20001.5 - Criado novos componentes para a tela de lista de usuários.
 
 ### Orientação do número da versão do release
 Para manter um padrão comum do número da versão de um release iremos seguir o mesmo padrão de numeração de versão utilizada pelo GitHub, essa numeração sempre será composta de **3 números** divididos por **. (ponto)**. Exemplo: release_3.7.18.

@@ -3,10 +3,10 @@ Com o fim de resolver a questão de atualização de framework em outros projeto
 ### Inicio
 Os commits feitos pós merge do framework devem conter a mensagem padrão de merge do git, em caso de conflitos, os arquivos conflitados devem estar na mensagem.
 **Exemplo**: 
-Merge remote-tracking branch 'origin/fix_19999.34'
+`Merge remote-tracking branch 'origin/fix_19999.34'`
 
-# Conflicts:
-#	server/boot/script/project/002.js
+`# Conflicts:`
+`#	server/boot/script/project/002.js`
 
 Após realizado o merge e commit, o programador precisa fazer o push das alterações para a origin.
 
